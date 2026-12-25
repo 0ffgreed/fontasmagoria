@@ -1,0 +1,51 @@
+height = 24
+scale = 6
+padding = 6
+palette = [0xfff4df, 0x17214a, 0xff542a]
+
+# H, E, two calls to L, O, !
+text = [[0], [1], [2, 23], [2, 14], [3, 1, 6], [4, 2]]
+
+[[functions]] # 0
+width = 22
+body = """
+line 4 4 4 20 5
+line 18 4 18 20 5
+line 4 12 18 12 5
+"""
+
+[[functions]] # 1
+width = 19
+body = """
+line 4 4 4 20 5
+line 4 4 15 4 5
+line 4 12 13 12 5
+line 4 20 15 20 5
+"""
+
+[[functions]] # 2
+width = 17
+params = ["foot"]
+body = """
+line 4 4 4 20 5
+line 4 20 foot 20 5
+"""
+
+[[functions]] # 3
+width = 24
+params = ["color", "hole"]
+body = """
+ink color
+circle 12 12 11
+ink 0
+circle 12 12 hole
+"""
+
+[[functions]] # 4
+width = 9
+params = ["color"]
+body = """
+ink color
+line 4 4 4 13 5
+circle 4 20 3
+"""
