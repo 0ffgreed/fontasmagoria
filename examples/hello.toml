@@ -4,7 +4,7 @@ padding = 6
 palette = [0xfff4df, 0x17214a, 0xff542a]
 
 # H, E, two calls to L, O, !
-text = [[0], [1], [2, 23], [2, 14], [3, 1, 6], [4, 2]]
+text = [[0], [1], [2, 13], [2, 14], [3, 1, 6], [4, 2]]
 
 [[functions]] # 0
 width = 22

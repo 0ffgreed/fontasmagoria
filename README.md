@@ -2,10 +2,28 @@
 
 Render a single line of up to 256 character calls to a PNG. Each TOML document defines its own alphabet: a character is a call to a local drawing function, not a code point. The same number can mean completely different things in two files.
 
+## Examples
+
+**[Hello](examples/hello.toml)** uses the same function for both `L`s. One argument changes the length of the bottom stroke.
+
+![HELLO in navy letters with an orange exclamation mark on a cream background](examples/hello.png)
+
+**[Orbits](examples/orbits.toml)** calls one function six times, varying each planet’s color and size and the position of its moon.
+
+![Six colorful planets with small ivory moons at different points along their orbits](examples/orbits.png)
+
+**[Tiles](examples/tiles.toml)** cuts curved notches into rectangles by painting circles in the background color.
+
+![Three groups of notched tiles and pairs of beads in teal, red, gold, and black](examples/tiles.png)
+
+## Usage
+
+To regenerate the previews, run these commands from the project root:
+
 ```sh
-cargo run -- examples/hello.toml hello.png
-cargo run -- examples/orbits.toml orbits.png
-cargo run -- examples/tiles.toml tiles.png
+cargo run -- examples/hello.toml examples/hello.png
+cargo run -- examples/orbits.toml examples/orbits.png
+cargo run -- examples/tiles.toml examples/tiles.png
 ```
 
 The Rust API is `fontasmagoria::draw_to_png(input_path, output_path)`. The loader compiles every function into typed drawing instructions and resolves parameter names to argument slots once per document. There is no native code generation, JIT, font lookup, or execution of embedded Rust. The renderer paints the pixels itself; `png` encodes them.
