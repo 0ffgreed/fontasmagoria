@@ -75,13 +75,14 @@ impl Definition {
     }
 
     fn instruction(&self, words: &[&str]) -> Result<Op> {
-        let arg = |word: &str| {
+        let arg = |word: &str| -> Result<Operand> {
             if let Some(i) = self.params.iter().position(|name| name == word) {
                 return Ok(Operand::Param(i));
             }
-            word.parse()
-                .map(Operand::Literal)
-                .with_context(|| format!("expected a number or parameter, got {word:?}"))
+            let value: u16 = word
+                .parse()
+                .with_context(|| format!("expected a number or parameter, got {word:?}"))?;
+            Ok(Operand::Literal(value))
         };
         Ok(match words {
             ["ink", c] => Op::Ink(arg(c)?),
